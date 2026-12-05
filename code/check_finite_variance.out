@@ -1,0 +1,27 @@
+Gaussian reference: equal weights, t = 0, n -> infinity gives arccos(1-2 eps)/pi;
+  arccos(1-2 eps)/(pi sqrt(eps)) at eps = 0.2, 0.01: 0.6600, 0.6377
+
+Law A: X = q - Bernoulli(q), q = 1/10; sigma/E|X| = 1.6667; equal weights, exact.
+    eps      n    sup_t p  p/sqrt(eps)    ratio  lost mass
+  0.200      5    0.47832       1.0696   0.6417    2.2e-16
+  0.100     15    0.33144       1.0481   0.6289    2.4e-15
+  0.050     60    0.22913       1.0247   0.6148    7.4e-15
+  0.020    150    0.14592       1.0318   0.6191    4.3e-15
+  0.010    200    0.10350       1.0350   0.6210    1.2e-13
+  0.005    400    0.07333       1.0371   0.6222    2.1e-14
+  0.002   1000    0.04644       1.0383   0.6230    3.8e-12
+Law A: largest ratio sup p / (sqrt(eps) sigma/E|X|) = 0.6417
+Law A: largest |1 - computed total mass| over all (eps, n) (truncation and rounding) = 1.0e-11
+
+Law B: X = Exponential(1) - 1; sigma/E|X| = 1.3591; Monte Carlo, 100000 samples per cell.
+    eps    weights     n    max_t p     s.e.    ratio
+  0.200      equal   300    0.29626  0.00144   0.4874
+  0.100      equal   300    0.20392  0.00127   0.4745
+  0.050      equal   300    0.14084  0.00110   0.4634
+  0.020      equal   300    0.08636  0.00089   0.4493
+  0.010      equal   400    0.06041  0.00075   0.4445
+  0.005      equal   800    0.04212  0.00064   0.4383
+  0.002      equal  2000    0.02766  0.00052   0.4551
+Law B: largest ratio max p / (sqrt(eps) sigma/E|X|) = 0.4874
+
+Largest ratio over both laws: 0.6417 (bounded, as Theorem 1.1(b) requires).

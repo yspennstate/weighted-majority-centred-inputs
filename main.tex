@@ -1,0 +1,680 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Weighted majority with centred inputs]{Noise stability of weighted majority with centred inputs}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60E15, 60G50, 06E30}
+\keywords{noise stability, weighted majority, halfspace, centred random variables, concentration function,
+Kolmogorov--Rogozin inequality}
+
+\begin{abstract}
+Peres proved that a weighted majority of independent uniform signs changes with probability at most
+$2\sqrt\varepsilon$ when each sign is flipped with probability $\varepsilon$. He remarked that the proof extends to
+symmetric inputs, and that a more interesting extension would replace symmetry by centring. Earlier work of the
+author shows that no bound $C\sqrt\varepsilon$ holds uniformly over centred laws, using laws that depend on
+$\varepsilon$. We show that a single centred law may admit no rate at all: for every condition
+$\mathbb E[X^2/g(|X|)]<\infty$ with $g\ge1$ and $g\to\infty$ there is a centred law satisfying it for which, at
+arbitrarily small $\varepsilon$, some simple majority with a threshold changes with probability arbitrarily close to
+one. Under finite variance the rate survives: for independent centred inputs the probability of a change is at most
+$C\sqrt\varepsilon\max_i\sigma_i/\mathbb E|X_i|$ with $C$ absolute, and for two-point laws this factor is sharp up
+to a constant.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $X=(X_1,\dots,X_n)$ be a random vector in $\mathbb R^n$ and let $0<\varepsilon\le1/2$. Following
+Peres~\cite{Peres}, the noise operator $N_\varepsilon$ multiplies each coordinate by an independent sign:
+$N_\varepsilon(X)=(\eta_1X_1,\dots,\eta_nX_n)$, where $\eta_1,\dots,\eta_n$ are independent of $X$ and of each other,
+and $\Pp(\eta_i=1)=1-\varepsilon$, $\Pp(\eta_i=-1)=\varepsilon$. For weights $w\in\mathbb R^n$ and a threshold
+$t\in\mathbb R$, the weighted majority function is
+\[
+f(x)=\operatorname{sgn}\Bigl(\sum_{i=1}^n w_ix_i-t\Bigr),\qquad \operatorname{sgn}(u)=u/|u|\ (u\ne0),\quad
+\operatorname{sgn}(0)=0,
+\]
+and we write
+\[
+p_\varepsilon(X;w,t)=\Pp\bigl(f(X)\ne f(N_\varepsilon(X))\bigr).
+\]
+Benjamini, Kalai and Schramm~\cite{BKS}, as cited in~\cite{Peres}, showed that weighted majority functions of
+independent unbiased $\pm1$ variables are uniformly stable under this noise, with $p_\varepsilon\le
+C\varepsilon^{1/4}$, and asked for the best exponent. Peres~\cite[Theorem~1.1]{Peres} proved that the answer is
+$1/2$: if $X$ is uniform on $\{-1,1\}^n$ and all $w_i\ne0$, then
+\[
+p_\varepsilon(X;w,t)\le2\varepsilon^{1/2}\qquad(0<\varepsilon\le1/2),
+\]
+for every $n$, $w$ and $t$. The order $\varepsilon^{1/2}$ is attained by simple majority~\cite[(1.5)]{Peres}. His
+Remark~3 reads in full~\cite[p.~5]{Peres}:
+\begin{quote}
+``The proof of Theorem~1.1 extends verbatim to the case where $X_i$ are independent symmetric real-valued random
+variables with $\Pp(X_i=0)=0$ for all $i$. However, this extension reduces to Theorem~1.1 by conditioning on $|X_i|$.
+A more interesting extension would be to replace the symmetry assumption on $X_i$ by the assumption $\mathbb E
+X_i=0$.''
+\end{quote}
+We keep Peres's noise operator. For inputs that are not symmetric it changes the law of $X$, but it preserves
+centring, since $\mathbb E[\eta_iX_i]=(1-2\varepsilon)\mathbb E X_i$.
+
+All results below also hold for the two Boolean conventions, in which $\operatorname{sgn}(0)$ is replaced by $1$ or by
+$-1$. More generally, the upper bounds hold for $\varphi\circ f$ for every map $\varphi$ on $\{-1,0,1\}$
+(Lemma~\ref{lem:crossing}). The lower bounds hold for every such $\varphi$ with $\varphi(-1)\ne\varphi(1)$,
+because the constructions in Sections~\ref{sec:twopoint} and~\ref{sec:counter} produce strict crossings of the
+threshold. We write $\mathbf 1=(1,\dots,1)$ for equal weights.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(a)] Let $g\colon[0,\infty)\to[1,\infty)$ be measurable with $g(s)\to\infty$ as $s\to\infty$. There is a
+probability law $\mu$ on $\mathbb R$ with $\int x\,\mu(dx)=0$ and $\int x^2/g(|x|)\,\mu(dx)<\infty$ such that, if
+$X_1,X_2,\dots$ are independent with law $\mu$, then
+\[
+\limsup_{\varepsilon\downarrow0}\ \sup_{n\ge1,\ t\in\mathbb R}\ p_\varepsilon\bigl((X_1,\dots,X_n);\mathbf
+1,t\bigr)=1.
+\]
+\item[(b)] There is an absolute constant $C$ with the following property. Let $X_1,\dots,X_n$ be independent with
+$\mathbb E X_i=0$ and $\sigma_i^2=\mathbb E X_i^2<\infty$. Then for every $0<\varepsilon\le1/2$, $w\in\mathbb R^n$ and
+$t\in\mathbb R$,
+\[
+p_\varepsilon(X;w,t)\le C\sqrt\varepsilon\,\max_{i\in A}\frac{\sigma_i}{\mathbb E|X_i|},\qquad
+A=\{i:\ w_i\sigma_i\ne0\},
+\]
+and $p_\varepsilon(X;w,t)=0$ if $A$ is empty.
+\end{enumerate}
+\end{theorem}
+
+In words: centred inputs with finite variance keep Peres's $\sqrt\varepsilon$ rate, with a constant that depends only
+on the ratio of standard deviation to mean absolute deviation of the inputs. Centring together with any moment
+condition $\mathbb E[X^2/g(|X|)]<\infty$ weaker than finite variance gives no rate at all, not even one depending on
+the law. Taking $g(s)=\log(e+s)$ in part~(a) gives a centred law with $\mathbb E|X|^r<\infty$ for every $r<2$.
+
+In part~(b), $\mathbb E|X_i|\le\sigma_i$, so the factor is at least $1$. Under Peres's own normalisation it is not
+a new bound: for uniform signs it equals~$1$, and part~(b) then gives $C\sqrt\varepsilon$ with an unspecified $C$,
+whereas~\cite{Peres} gives $C=2$, and~\cite[Theorem~1.1]{WM} gives the bound
+$(2/\pi)\sqrt\varepsilon+O(\varepsilon^{3/5})$, sharp by simple majority, for the Boolean conventions. If
+$X_1,\dots,X_n$ are identically
+distributed with a fixed law that is centred, of
+finite variance and not concentrated at $0$, then part~(b) is a bound of Peres's form with a constant depending only
+on that law. Corollary~\ref{cor:moments} expresses the factor through higher moments; for instance it is at most
+$K^{1/2}$ if $\mathbb E X_i^4\le K\sigma_i^4$. For every such law the order $\sqrt\varepsilon$ is attained
+(Remark~\ref{rem:attained}).
+
+The dependence on the law in part~(b) cannot be removed. This was shown in~\cite[Proposition~5.1]{WM}, with a
+two-point law that depends on $\varepsilon$. The next theorem shows it with the law fixed as $\varepsilon\to0$:
+along the laws $q-B_1$ the asymptotic constant is at least $L(q)$, which tends to $\infty$ as $q\to0$, and the
+factor has the right order.
+
+\begin{theorem}\label{thm:twopoint}
+Let $0<q\le1/2$, and let $X_1,X_2,\dots$ be independent with $X_i=q-B_i$, where $\Pp(B_i=1)=q=1-\Pp(B_i=0)$. Then
+\[
+\limsup_{\varepsilon\downarrow0}\ \sup_{n\ge1,\ t\in\mathbb R}\
+\frac{p_\varepsilon\bigl((X_1,\dots,X_n);\mathbf 1,t\bigr)}{\sqrt\varepsilon}\ \ge\ L(q):=\sup_{\lambda>0}
+\frac{e^{-q\lambda}\bigl(1-e^{-(1-q)\lambda}\bigr)}{\sqrt{2\pi\lambda q(1-q)}}\ \ge\ \frac{c_0}{\sqrt q},
+\]
+where $c_0=e^{-1/2}(1-e^{-1/2})/\sqrt{2\pi}>0.095$.
+\end{theorem}
+
+\begin{remark}\label{rem:cstar}
+The function $L(q)$ of Theorem~\ref{thm:twopoint} satisfies $\sqrt q\,L(q)\to c_*$ as $q\downarrow0$, where
+\[
+c_*=\frac1{\sqrt{2\pi}}\max_{\lambda>0}\frac{1-e^{-\lambda}}{\sqrt\lambda}=0.2545\ldots,
+\]
+the maximum being attained at the positive root $\lambda_*=1.2564\ldots$ of $e^{\lambda}=1+2\lambda$. This is a
+statement about $L(q)$ only; it is proved in Section~\ref{sec:twopoint}.
+\end{remark}
+
+Theorem~\ref{thm:twopoint} covers every centred law with exactly two atoms. Such a law is the law of $\tau(q-B_1)$ for
+some $\tau\ne0$ and $q\in(0,1/2]$, where $q$ is the smaller of the two masses: take $\tau>0$ if the negative atom
+carries
+mass $q$, and $\tau<0$ if the positive atom does. Multiplying all inputs and the threshold by $\tau$ commutes with
+$N_\varepsilon$ and maps a strict crossing of $t$ to a strict crossing of $\tau t$. The lower bound of
+Theorem~\ref{thm:twopoint} comes from strict crossings (Section~\ref{sec:twopoint}), so it holds for $\tau(q-B_i)$ as
+well.
+
+The construction behind Theorem~\ref{thm:twopoint} contains the example of~\cite[Proposition~5.1]{WM}. The law
+there is equal to $1$ with probability $1-n^{-2}$ and to $1-n^2$ otherwise, so it is $n^2(q-B_1)$ with $q=n^{-2}$.
+With $\varepsilon=n^{-1/2}$ and threshold $n-1$, the event used for its lower bound is the event $H$ of
+Section~\ref{sec:twopoint} with $k=0$. In that example the law depends on $\varepsilon$, and the probability of a
+change tends to one. Theorem~\ref{thm:twopoint} instead fixes the law and lets $\varepsilon\to0$.
+
+For the law $q-B_1$ we have $\sigma/\mathbb E|X|=1/(2\sqrt{q(1-q)})\le1/\sqrt{2q}$, so the lower bound is at least
+$\sqrt2\,c_0\,\sigma/\mathbb E|X|$. Hence the factor $\sigma_i/\mathbb E|X_i|$ in part~(b) is sharp up to an absolute
+constant along this family. In particular no bound $p_\varepsilon\le C\sqrt\varepsilon$ with an absolute $C$ holds
+for all centred inputs of finite variance, as already follows from~\cite[Proposition~5.1]{WM}, whose laws are
+bounded. Normalising the variance does not help, since $p_\varepsilon$ is unchanged when
+all $X_i$ and the threshold $t$ are multiplied by the same positive number, so $\sup_tp_\varepsilon$ is unchanged
+when all $X_i$ are. The standardised fourth moment of this law is
+$K=(1-3q+3q^2)/(q(1-q))\le2/q$, so the factor $K^{1/2}$ of Corollary~\ref{cor:moments} has the right order too.
+
+\subsection*{The answer to Remark~3}
+Remark~3 does not say which conclusion of Peres's Theorem~1.1 should survive. If the question is whether a bound
+$p_\varepsilon\le C\sqrt\varepsilon$ with an absolute constant $C$, as in~\cite[Theorem~1.1]{Peres}, holds for all
+independent centred inputs, the answer is no. This was shown in~\cite[Proposition~5.1]{WM}, with bounded two-point
+laws that depend on $\varepsilon$. Theorem~\ref{thm:main}(a) shows more for integrable inputs: a single centred law
+can admit no bound tending to zero with $\varepsilon$ at all. Theorem~\ref{thm:twopoint} shows that under finite
+variance the answer stays no even when each law is fixed and only $\varepsilon$ tends to zero. If the question is
+whether the rate $\sqrt\varepsilon$ survives when symmetry is replaced
+by centring, the answer is yes under finite variance, by Theorem~\ref{thm:main}(b), with a constant that must depend
+on the law. Several questions remain open. The first is the best absolute constant $C$ in
+Theorem~\ref{thm:main}(b). The second is the value, for a given law, of
+$\limsup_{\varepsilon\downarrow0}\sup_{n,w,t}p_\varepsilon/\sqrt\varepsilon$, the analogue of~\cite[(1.3)]{Peres}.
+Peres takes
+$\limsup_{n\to\infty}$ over nonzero weights. Here zero weights are allowed, and appending them does not change
+$p_\varepsilon$, so $\sup_{w\in\mathbb R^n,t}p_\varepsilon$ is nondecreasing in $n$ and $\limsup_{n\to\infty}$ and
+$\sup_n$ coincide. For uniform signs and the Boolean conventions this value is $2/\pi$, by~\cite[Theorem~1.1]{WM}
+and simple majority. With Peres's three-valued sign, nonzero weights and $\limsup_{n\to\infty}$ as
+in~\cite[(1.3)]{Peres}, the value $2/\pi$ is~\cite[Corollary~1.3]{WM}.
+The third concerns centred laws of infinite variance. Theorem~\ref{thm:main}(a) excludes every condition of the form
+$\mathbb E[X^2/g(|X|)]<\infty$, but it leaves open whether other conditions on such a law, for example on the shape of
+its tails, still give a rate.
+
+\subsection*{Related work}
+The question of~\cite{BKS} and its answer in~\cite{Peres} concern uniform $\pm1$ inputs, and the symmetric extension
+is Remark~3 of~\cite{Peres}. For uniform signs the author proved in~\cite[Theorems~1.1 and~1.2]{WM} that every linear
+threshold function changes with probability at most $(2/\pi)\sqrt\varepsilon+C\varepsilon^{3/5}$, which answers
+Remark~4 of~\cite{Peres}, and characterised the sequences that attain the constant $2/\pi$. Section~5 of~\cite{WM}
+gives an answer to Remark~3, recalled after Theorem~\ref{thm:twopoint}. The present paper strengthens that
+answer to a single law, necessarily of infinite variance (Theorem~\ref{thm:main}(a)); the laws in~\cite{WM} are
+bounded, so neither result implies the other. It complements that answer with the bound for finite variance
+(Theorem~\ref{thm:main}(b)). Mossel and Neeman~\cite{MN} study the converse direction for Boolean functions of
+uniform bits, namely when noise stability of a function forces correlation with a halfspace, whereas we fix a
+halfspace and change the law of the inputs. Keller and Klein~\cite{KK} study halfspaces of small expectation on the
+uniform cube with a notion of noise sensitivity adapted to that expectation, so their bias is in the output of the
+halfspace, whereas ours is in the law of the inputs. For i.i.d.\ inputs of finite variance, a fixed
+$\varepsilon$, threshold $0$ and regular weights, that is, $\max_i|w_i|=o\bigl((\sum_iw_i^2)^{1/2}\bigr)$ as
+$n\to\infty$, the Lindeberg central limit theorem applied to the pairs $(w_iX_i,w_i\eta_iX_i)$ gives the Gaussian
+limit $\arccos(1-2\varepsilon)/\pi$, as in Remark~\ref{rem:attained}. Theorem~\ref{thm:main}(b) is uniform in $n$,
+$w$, $t$ and $\varepsilon$. For two-point laws with small $q$, Theorem~\ref{thm:twopoint} shows that
+large values of $p_\varepsilon/\sqrt\varepsilon$ occur outside the Gaussian regime. With equal weights and
+$n\varepsilon$ bounded, only a few inputs are flipped, and $p_\varepsilon/\sqrt\varepsilon$ can exceed the
+Gaussian value $2/\pi$ of Remark~\ref{rem:attained}; for instance $L(1/10)>0.71$. It is also unbounded as
+$q\to0$. For uniform signs (the case $q=1/2$ after scaling) and the Boolean conventions, the opposite
+holds. By~\cite[Theorem~1.2]{WM} a sequence of Boolean halfspaces, with weights normalised so that
+$\sum_iw_i^2=1$, attains the extremal constant $2/\pi$ exactly when the threshold tends to $0$ and the weights of size
+at least $c'\sqrt\varepsilon$ carry a vanishing share of the squared norm, for every $c'>0$. For equal weights this
+means $n\varepsilon\to\infty$. That theorem does not cover Peres's three-valued sign when $n$ may be of order
+$1/\varepsilon$, as in the supremum over $n$ used here, which also equals $\limsup_{n\to\infty}$ once zero weights
+are allowed.
+There, for equal weights, $t=0$ and even $n$, the tie $\sum_iX_i=0$ has probability of order $n^{-1/2}$ and is
+broken whenever exactly one input is flipped, so~\cite[Theorem~1.2]{WM} does not apply; whether the value in the
+second open question above is still $2/\pi$ in that setting is not treated here. We keep
+Peres's noise operator because Remark~3 asks about
+extending his Theorem~1.1. For uniform signs, flipping each sign with probability $\varepsilon$ is the same as
+replacing it, with probability $2\varepsilon$, by an independent copy. For other laws these two noise models
+differ, and we do not treat the second one.
+
+\subsection*{Method}
+Peres's proof uses symmetry in an essential way: given its absolute value, the sum over a random block is equally
+likely to be positive or negative~\cite[(2.4)]{Peres}. For centred inputs this fails, and we argue differently. We
+order the weights by size and look at the largest weight whose input is flipped. The sum of the flipped terms has
+second moment equal to the sum of their squared weights. The sum of the unflipped terms is spread out by the
+Kolmogorov--Rogozin inequality~\cite{Rogozin,Kesten}. Within this argument (Theorem~\ref{thm:upper}) the only use of
+centring is that second-moment identity. Centring enters a second time through Lemma~\ref{lem:spread}, which turns
+the spreading hypothesis of Theorem~\ref{thm:upper} into the factor $\sigma_i/\mathbb E|X_i|$. That lemma fails
+without centring; for example, it fails for $U\equiv1$. In
+Theorem~\ref{thm:main}(a) the law has very rare, very large positive values. With high probability none of them
+occurs among the $n$ inputs, although they carry a positive part of the mean. The remaining values then give a
+negative
+drift, and flipping a fraction
+$\varepsilon$ of the inputs moves the sum across a suitable threshold with high probability.
+
+Section~\ref{sec:prelim} collects three lemmas. Section~\ref{sec:upper} proves Theorem~\ref{thm:main}(b),
+Section~\ref{sec:twopoint} proves Theorem~\ref{thm:twopoint} and Section~\ref{sec:counter} proves
+Theorem~\ref{thm:main}(a). The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Three lemmas}\label{sec:prelim}
+
+\begin{lemma}\label{lem:crossing}
+Let $s,s',t\in\mathbb R$ and let $\varphi$ be any map on $\{-1,0,1\}$. If
+$\varphi(\operatorname{sgn}(s-t))\ne\varphi(\operatorname{sgn}(s'-t))$, then $s\ne s'$ and
+$\min(s,s')\le t\le\max(s,s')$.
+\end{lemma}
+
+\begin{proof}
+If $s=s'$ the two values agree. If $s-t$ and $s'-t$ are both positive or both negative, they have the same sign, so
+$\operatorname{sgn}(s-t)=\operatorname{sgn}(s'-t)$ and the two values again agree. Otherwise $t$ lies in the closed
+interval between $s$ and $s'$.
+\end{proof}
+
+For a random variable $V$ and $\lambda\ge0$ let
+\[
+Q(V;\lambda)=\sup_{x\in\mathbb R}\Pp(x\le V\le x+\lambda)
+\]
+be its concentration function. It is nondecreasing in $\lambda$, and $Q(\tau V;|\tau|\lambda)=Q(V;\lambda)$ for
+$\tau\ne0$. We
+use the Kolmogorov--Rogozin inequality in the following form, due to Rogozin~\cite{Rogozin}; Kesten~\cite{Kesten}
+proved a sharper form.
+
+\begin{lemma}[Kolmogorov--Rogozin inequality]\label{lem:KR}
+There is an absolute constant $C_{\mathrm{KR}}$ such that for independent random variables $V_1,\dots,V_k$ and numbers
+$0<\lambda_i\le\lambda$,
+\[
+Q\Bigl(\sum_{i=1}^kV_i;\lambda\Bigr)\le C_{\mathrm{KR}}\,\lambda\,
+\Bigl(\sum_{i=1}^k\lambda_i^2\bigl(1-Q(V_i;\lambda_i)\bigr)\Bigr)^{-1/2}.
+\]
+\end{lemma}
+
+The right-hand side is read as $+\infty$ if the sum vanishes. The convention for the intervals in $Q$ affects only
+the constant. Let $Q^\circ$ be the concentration function defined with half-open intervals $[x,x+\lambda)$, or with
+open intervals of length $\lambda$. Then $Q^\circ\le Q$. Moreover a closed interval of length $\lambda$ is covered by
+two intervals of length $\lambda$ of either kind: $[x,x+\lambda)\cup[x+\lambda,x+2\lambda)$, or
+$(x-\lambda/4,x+3\lambda/4)\cup(x+\lambda/4,x+5\lambda/4)$. Hence $Q\le2Q^\circ$. So if the inequality holds for
+$Q^\circ$ with constant $C'$, then it holds as stated, with $C_{\mathrm{KR}}=2C'$. The left side increases by at most
+a factor $2$, and replacing $Q^\circ$ by $Q$ in the sum on the right only decreases that sum. Lemma~\ref{lem:KR} is
+the only external ingredient of
+Theorem~\ref{thm:main}(b), and the constant $C$ there is given explicitly in terms of $C_{\mathrm{KR}}$
+in~\eqref{eq:C}.
+
+\begin{lemma}\label{lem:spread}
+Let $U$ be a random variable with $\mathbb E U=0$ and $\mathbb E U^2=1$. There is $h\in(0,1]$ with
+\[
+h^2\bigl(1-Q(U;h)\bigr)\ge c_1\,(\mathbb E|U|)^2,\qquad c_1=\frac1{8(2+\sqrt2)^2}=\frac1{48+32\sqrt2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $U'$ be an independent copy of $U$ and $Y=U-U'$. Put $b=\sup_{0<h\le1}h\,\Pp(|Y|>h)^{1/2}$; clearly $b\le1$.
+First, since $\mathbb E U'=0$, Jensen's inequality for the conditional expectation given $U$ gives
+$\mathbb E|U|=\mathbb E\bigl|\mathbb E[U-U'\mid U]\bigr|\le\mathbb E|Y|$. Next,
+$\mathbb E|Y|=\int_0^\infty\Pp(|Y|>s)\,ds$. For $0<s\le1$ we have $\Pp(|Y|>s)\le\min(1,b^2/s^2)$, whose integral over
+$(0,1]$ is $2b-b^2\le2b$. For the rest, by the Cauchy--Schwarz inequality and $\mathbb E Y^2=2$,
+\[
+\int_1^\infty\Pp(|Y|>s)\,ds=\mathbb E(|Y|-1)^+\le\mathbb E\bigl[|Y|\,1_{\{|Y|>1\}}\bigr]
+\le\bigl(2\,\Pp(|Y|>1)\bigr)^{1/2}\le\sqrt2\,b .
+\]
+Hence $\mathbb E|U|\le\mathbb E|Y|\le(2+\sqrt2)b$. As $\mathbb E|U|>0$, also $b>0$, and we may choose $h\in(0,1]$ with
+$h\,\Pp(|Y|>h)^{1/2}\ge b/2$. For every $x$,
+\[
+\Pp(x\le U\le x+h)^2=\Pp(x\le U\le x+h,\ x\le U'\le x+h)\le\Pp(|Y|\le h),
+\]
+so $Q(U;h)^2\le1-\rho$ with $\rho=\Pp(|Y|>h)$, and $1-Q(U;h)\ge1-(1-\rho)^{1/2}\ge\rho/2$. Therefore
+$h^2(1-Q(U;h))\ge h^2\rho/2\ge b^2/8\ge(\mathbb E|U|)^2/(8(2+\sqrt2)^2)$.
+\end{proof}
+
+\section{The upper bound under finite variance}\label{sec:upper}
+
+Theorem~\ref{thm:main}(b) follows from the next statement about standardised inputs.
+
+\begin{theorem}\label{thm:upper}
+Let $U_1,\dots,U_m$ be independent with $\mathbb E U_i=0$ and $\mathbb E U_i^2=1$, let $a_1,\dots,a_m>0$, and let
+$\beta>0$. Suppose that for every $i$ there is $h_i\in(0,1]$ with $h_i^2(1-Q(U_i;h_i))\ge\beta$. Let
+$\eta_1,\dots,\eta_m$ be independent of $U$, with $\Pp(\eta_i=-1)=\varepsilon=1-\Pp(\eta_i=1)$ and
+$0<\varepsilon\le1/2$. Put $S=\sum_ia_iU_i$ and $S'=\sum_ia_i\eta_iU_i$. Then for every $t\in\mathbb R$,
+\[
+\Pp\bigl(S\ne S',\ \min(S,S')\le t\le\max(S,S')\bigr)\le C_1\,\beta^{-1/2}\sqrt\varepsilon,\qquad
+C_1=3+3\bigl(\sqrt2+\sqrt\pi\bigr)C_{\mathrm{KR}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Relabel so that $a_1\ge a_2\ge\dots\ge a_m$. Let $F=\{i:\eta_i=-1\}$ be the set of flipped indices and
+$J=\min F$, with $J=\infty$ if $F=\emptyset$. Put
+\[
+R=\sum_{i\notin F}a_iU_i,\qquad D=\sum_{i\in F}a_iU_i,
+\]
+so that $S=R+D$ and $S'=R-D$. Let $E_t$ be the event in the theorem. If $F=\emptyset$ then $S=S'$, so $E_t$ requires
+$J\le m$. On $E_t$ the point $t$ lies in $[R-|D|,R+|D|]$, that is $|R-t|\le|D|$. Hence
+\begin{equation}\label{eq:split}
+\Pp(E_t)\le\sum_{j=1}^m\Pp(J=j)\,\Pp\bigl(|R-t|\le|D|\bigm|J=j\bigr),\qquad \Pp(J=j)=\varepsilon(1-\varepsilon)^{j-1}.
+\end{equation}
+For $j=1$ we bound the conditional probability by~$1$. Note also that $\beta\le1$, since $h_i\le1$.
+
+\emph{A fixed set of flips.} Fix $j\ge2$ and a set $F_0\subseteq\{1,\dots,m\}$ with $\min F_0=j$. Write $a=a_j$,
+\[
+V=\sum_{i>j}a_i^2,\qquad W=\sum_{i\in F_0,\,i>j}a_i^2,\qquad \Delta=(j-1)a^2+V-W .
+\]
+Given $F=F_0$, the sums $R$ and $D$ are independent, since they involve disjoint sets of the $U_i$, which are
+independent of $\eta$. We apply Lemma~\ref{lem:KR} to $R$ with $\lambda=a$ and $\lambda_i=h_i\min(a,a_i)$ for
+$i\notin F_0$; then $0<\lambda_i\le a$. By scaling and monotonicity,
+$Q(a_iU_i;\lambda_i)=Q(U_i;h_i\min(1,a/a_i))\le Q(U_i;h_i)$, so
+$\lambda_i^2(1-Q(a_iU_i;\lambda_i))\ge\beta\min(a,a_i)^2$. The indices $i<j$ are not in $F_0$ and have $a_i\ge a$;
+they contribute at least $(j-1)\beta a^2$. The indices $i>j$ not in $F_0$ have $a_i\le a$ and contribute at least
+$\beta(V-W)$. Since $\Delta\ge(j-1)a^2>0$, Lemma~\ref{lem:KR} gives
+\[
+Q(R;a)\le C_{\mathrm{KR}}\,a\,(\beta\Delta)^{-1/2}.
+\]
+Given $D$, the interval $[t-|D|,t+|D|]$ is covered by at most $1+2|D|/a$ closed intervals of length $a$, so
+\[
+\Pp\bigl(|R-t|\le|D|\bigm|F=F_0,D\bigr)\le\Bigl(1+\frac{2|D|}a\Bigr)Q(R;a)\le
+C_{\mathrm{KR}}\,\frac{a+2|D|}{(\beta\Delta)^{1/2}} .
+\]
+Because the $U_i$ are independent and centred with unit variance,
+$\mathbb E[D^2\mid F=F_0]=\sum_{i\in F_0}a_i^2=a^2+W$, hence $\mathbb E[|D|\mid F=F_0]\le(a^2+W)^{1/2}$. This is the
+only use of centring in this proof. We obtain
+\begin{equation}\label{eq:fixedmask}
+\Pp\bigl(|R-t|\le|D|\bigm|F=F_0\bigr)\le3C_{\mathrm{KR}}\,\beta^{-1/2}\,\frac{(a^2+W)^{1/2}}{\Delta^{1/2}} .
+\end{equation}
+
+\emph{Averaging over the flips after $j$.} Given $J=j$, the signs $\eta_i$ with $i>j$ are still independent with
+$\Pp(\eta_i=-1)=\varepsilon$, so $W$ is now random with $\mathbb E[W\mid J=j]=\varepsilon V$. Let $G=\{W>V/2\}$. If
+$V>0$, Markov's inequality gives $\Pp(G\mid J=j)\le2\varepsilon$; if $V=0$ then $G$ is empty. On the complement of
+$G$ we have $\Delta\ge\Delta_0:=(j-1)a^2+V/2$. Averaging~\eqref{eq:fixedmask} over $F$ given $J=j$, and using
+Jensen's inequality $\mathbb E[(a^2+W)^{1/2}\mid J=j]\le(a^2+\varepsilon V)^{1/2}$, we get
+\[
+\Pp\bigl(|R-t|\le|D|\bigm|J=j\bigr)\le2\varepsilon+3C_{\mathrm{KR}}\beta^{-1/2}
+\frac{(a^2+\varepsilon V)^{1/2}}{\Delta_0^{1/2}}
+\le2\varepsilon+3C_{\mathrm{KR}}\beta^{-1/2}\Bigl(\frac1{\sqrt{j-1}}+\sqrt{2\varepsilon}\Bigr),
+\]
+where we used $(x+y)^{1/2}\le x^{1/2}+y^{1/2}$, $\Delta_0\ge(j-1)a^2$ and $\Delta_0\ge V/2$ (the term
+$\sqrt{2\varepsilon}$ is not needed if $V=0$).
+
+\emph{Summing over $j$.} Insert these bounds in~\eqref{eq:split}. Since $\sum_{j\ge2}\Pp(J=j)\le1$,
+\[
+\Pp(E_t)\le\varepsilon+2\varepsilon+3C_{\mathrm{KR}}\beta^{-1/2}\Bigl(\sqrt{2\varepsilon}
++\sum_{k\ge1}\varepsilon(1-\varepsilon)^k k^{-1/2}\Bigr).
+\]
+The function $x\mapsto e^{-\varepsilon x}x^{-1/2}$ is decreasing on $(0,\infty)$, so
+\[
+\sum_{k\ge1}\varepsilon(1-\varepsilon)^kk^{-1/2}\le\sum_{k\ge1}\varepsilon e^{-\varepsilon k}k^{-1/2}
+\le\varepsilon\int_0^\infty e^{-\varepsilon x}x^{-1/2}\,dx=\sqrt{\pi\varepsilon}.
+\]
+Finally $3\varepsilon\le3\sqrt\varepsilon\le3\beta^{-1/2}\sqrt\varepsilon$, because $\varepsilon\le1$ and $\beta\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+If $\sigma_i=0$ then $X_i=0$ almost surely, because $X_i$ is centred. So, almost surely,
+$\sum_iw_iX_i=\sum_{i\in A}w_iX_i$ and $\sum_iw_i\eta_iX_i=\sum_{i\in A}w_i\eta_iX_i$. If $A=\emptyset$ both sums
+vanish and $p_\varepsilon=0$. Otherwise, for $i\in A$ put $a_i=|w_i|\sigma_i>0$ and
+$U_i=\operatorname{sgn}(w_i)X_i/\sigma_i$, so that $w_iX_i=a_iU_i$, the $U_i$ are independent, centred and of unit
+variance, and $\mathbb E|U_i|=\mathbb E|X_i|/\sigma_i$. By Lemma~\ref{lem:spread}, the hypothesis of
+Theorem~\ref{thm:upper} holds with $\beta=c_1\min_{i\in A}(\mathbb E|X_i|/\sigma_i)^2$. By Lemma~\ref{lem:crossing},
+the event $\{f(X)\ne f(N_\varepsilon(X))\}$ is contained in the event $E_t$ of Theorem~\ref{thm:upper}. Hence
+\begin{equation}\label{eq:C}
+p_\varepsilon(X;w,t)\le C\sqrt\varepsilon\max_{i\in A}\frac{\sigma_i}{\mathbb E|X_i|},\qquad
+C=C_1c_1^{-1/2}=\bigl(3+3(\sqrt2+\sqrt\pi)C_{\mathrm{KR}}\bigr)\bigl(48+32\sqrt2\bigr)^{1/2}.
+\end{equation}
+The same holds for $\varphi\circ f$ for every map $\varphi$ on $\{-1,0,1\}$, by Lemma~\ref{lem:crossing}.
+\end{proof}
+
+\begin{corollary}\label{cor:moments}
+Let $X_1,\dots,X_n$ be as in Theorem~\ref{thm:main}(b), and let $w$, $t$, $\varepsilon$ and $A$ be as there.
+\begin{enumerate}
+\item If $\gamma>0$, $K_\gamma\ge1$ and $\mathbb E|X_i|^{2+\gamma}\le K_\gamma\sigma_i^{2+\gamma}$ for all $i\in A$,
+then
+$p_\varepsilon(X;w,t)\le CK_\gamma^{1/\gamma}\sqrt\varepsilon$. In particular $p_\varepsilon(X;w,t)\le
+C\sqrt{K\varepsilon}$
+if $\mathbb E X_i^4\le K\sigma_i^4$ for all $i\in A$.
+\item If $h>0$, $0<\kappa\le1$ and $Q(X_i/\sigma_i;h)\le1-\kappa$ for all $i\in A$, then
+$p_\varepsilon(X;w,t)\le C_1(1+h^{-1})\kappa^{-1/2}\sqrt\varepsilon$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Let $i\in A$ and $Z=|X_i|/\sigma_i$. Since $2=\theta\cdot1+(1-\theta)(2+\gamma)$ with $\theta=\gamma/(1+\gamma)$,
+H\"older's inequality gives $1=\mathbb E Z^2\le(\mathbb E Z)^{\gamma/(1+\gamma)}(\mathbb E
+Z^{2+\gamma})^{1/(1+\gamma)}\le(\mathbb E Z)^{\gamma/(1+\gamma)}K_\gamma^{1/(1+\gamma)}$, so $\sigma_i/\mathbb
+E|X_i|\le
+K_\gamma^{1/\gamma}$. Apply Theorem~\ref{thm:main}(b). The case $\gamma=2$ gives the second statement.
+
+(2) With $U_i$ as in the proof of Theorem~\ref{thm:main}(b), $Q(U_i;h)=Q(X_i/\sigma_i;h)$. Take $h_i=\min(h,1)$. By
+monotonicity $Q(U_i;h_i)\le1-\kappa$, so Theorem~\ref{thm:upper} applies with $\beta=\min(h,1)^2\kappa$, and
+$\beta^{-1/2}=\max(1,h^{-1})\kappa^{-1/2}\le(1+h^{-1})\kappa^{-1/2}$. Conclude with Lemma~\ref{lem:crossing}.
+\end{proof}
+
+\begin{remark}\label{rem:attained}
+The order $\sqrt\varepsilon$ in Theorem~\ref{thm:main}(b) is attained for every fixed law. Let $X_1,X_2,\dots$ be
+independent with a common law of mean $0$ and variance $\sigma^2\in(0,\infty)$, and put $S_n=\sum_{i\le n}X_i$,
+$S'_n=\sum_{i\le n}\eta_iX_i$. The pairs $(X_i,\eta_iX_i)$ are independent, centred, with covariance matrix
+$\sigma^2\bigl(\begin{smallmatrix}1&1-2\varepsilon\\1-2\varepsilon&1\end{smallmatrix}\bigr)$. By the multivariate
+central limit theorem, $(S_n,S'_n)/(\sigma\sqrt n)$ converges in law to a centred Gaussian pair $(Z,Z')$ with unit
+variances and correlation $1-2\varepsilon$. With $t=0$, the disagreement event contains $\{S_nS'_n<0\}$ and is
+contained in $\{S_nS'_n\le0\}$. The limit law puts no mass on $\{zz'=0\}$, so
+\[
+\lim_{n\to\infty}p_\varepsilon\bigl((X_1,\dots,X_n);\mathbf 1,0\bigr)=\Pp(ZZ'<0)=\frac{\arccos(1-2\varepsilon)}\pi
+\ge\frac2\pi\sqrt\varepsilon,
+\]
+where the middle equality is the classical formula recalled in~\cite[(1.5)]{Peres}, and the inequality follows from
+$\cos(2\sqrt\varepsilon)\ge1-2\varepsilon$ and $2\sqrt\varepsilon\le\sqrt2<\pi$.
+\end{remark}
+
+\section{Two-point inputs}\label{sec:twopoint}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twopoint}]
+Fix $\lambda>0$. For $n\ge2\lambda$ put $\varepsilon=\lambda/n\le1/2$, $k=\lfloor nq\rfloor$ and $t=nq-k-q$. Let
+$N=\sum_{i\le n}B_i$ be the number of rare inputs, those equal to $q-1$; the others equal $q$. Then
+$S=\sum_{i\le n}X_i=nq-N$. Consider the event $H$ that $N=k$, that no rare input is flipped, and that at least one of
+the other $n-k$ inputs is flipped. For $k=0$ this is the event used in~\cite[Proposition~5.1]{WM}. On $H$ we have
+$S=t+q>t$, while each flipped input changes the sum by $-2q$, so
+$S'=\sum_{i\le n}\eta_iX_i\le S-2q=t-q<t$. This strict crossing means that $\varphi\circ f$ changes on $H$ for
+every $\varphi$ with $\varphi(-1)\ne\varphi(1)$. Given $(B_i)$, the signs $\eta_i$ are independent, so
+\[
+p_\varepsilon\bigl((X_1,\dots,X_n);\mathbf
+1,t\bigr)\ge\Pp(H)=\Pp(N=k)\,(1-\varepsilon)^k\,\bigl(1-(1-\varepsilon)^{n-k}\bigr).
+\]
+We claim that $\Pp(N=k)\sqrt{2\pi nq(1-q)}\to1$ as $n\to\infty$; this is the de~Moivre--Laplace local limit
+theorem, and we include the short derivation. Since $k$ and $n-k$ tend to infinity, Stirling's formula
+$m!=(1+o(1))\sqrt{2\pi m}\,(m/e)^m$ gives
+\[
+\Pp(N=k)=\binom nkq^k(1-q)^{n-k}=(1+o(1))\Bigl(\frac n{2\pi k(n-k)}\Bigr)^{1/2}e^{-n\Phi(k/n)},
+\]
+where
+\[
+\Phi(x)=x\log\frac xq+(1-x)\log\frac{1-x}{1-q}.
+\]
+Here $\Phi(q)=\Phi'(q)=0$ and $\Phi''(x)=1/x+1/(1-x)$ is bounded near $q$. Since $|k-nq|<1$ for every $n$, we get
+$n\Phi(k/n)=O(n(k/n-q)^2)=O(1/n)$ and $k/n\to q$, which proves the claim. Moreover $(1-\lambda/n)^k\to e^{-q\lambda}$
+and
+$(1-\lambda/n)^{n-k}\to e^{-(1-q)\lambda}$. Since $\sqrt\varepsilon=\sqrt{\lambda/n}$, we get
+\[
+\lim_{n\to\infty}\frac{\Pp(H)}{\sqrt\varepsilon}=
+\frac{e^{-q\lambda}\bigl(1-e^{-(1-q)\lambda}\bigr)}{\sqrt{2\pi\lambda q(1-q)}} .
+\]
+Here $\varepsilon=\lambda/n\to0$, so the left side of Theorem~\ref{thm:twopoint} is at least the right side of this
+display. This holds for every $\lambda>0$, which proves the bound by $L(q)$.
+
+For the bound $c_0/\sqrt q$, take $\lambda=1$ and use $e^{-q}\ge e^{-1/2}$, $1-e^{-(1-q)}\ge1-e^{-1/2}$ and
+$q(1-q)\le q$, all valid for $q\le1/2$. Numerically $c_0=0.0952\ldots$
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:cstar}]
+Put $\psi(\lambda)=(1-e^{-\lambda})\lambda^{-1/2}$. Then $\psi$ is continuous on $(0,\infty)$ and
+tends to $0$ as $\lambda\to0$ and as $\lambda\to\infty$, so it attains its maximum. Its derivative is
+$\lambda^{-3/2}\bigl(\lambda e^{-\lambda}-\tfrac12(1-e^{-\lambda})\bigr)$, which vanishes exactly when
+$e^\lambda=1+2\lambda$. By strict convexity of the exponential this equation has a single positive root
+$\lambda_*$, and there $\psi(\lambda_*)=0.6381\ldots$. For the upper bound,
+$e^{-q\lambda}(1-e^{-(1-q)\lambda})=e^{-q\lambda}-e^{-\lambda}\le1-e^{-\lambda}$, so
+$\sqrt q\,L(q)\le(1-q)^{-1/2}c_*$. For the lower bound, taking $\lambda=\lambda_*$ gives $\sqrt q\,L(q)\ge
+(1-q)^{-1/2}e^{-q\lambda_*}(1-e^{-(1-q)\lambda_*})/\sqrt{2\pi\lambda_*}$, which tends to $c_*$ as $q\downarrow0$.
+We do not prove a matching upper bound for the left side of Theorem~\ref{thm:twopoint}.
+\end{proof}
+
+\section{Integrable centred inputs}\label{sec:counter}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+\emph{The law.} Define $v_1,v_2,\dots$ recursively by $v_j=j^6\bigl(2+\sum_{l<j}v_l\bigr)$. Choose numbers
+$0<\alpha_1<\alpha_2<\cdots$ inductively so large that, with $d_j=v_j/\alpha_j$ and $p_j=v_j/\alpha_j^2$,
+\[
+g(\alpha_j)\ge2^jv_j,\qquad d_j\le2^{-j},\qquad p_j\le2^{-j-2},\qquad p_j\le p_{j-1}/2\ \ (j\ge2).
+\]
+This is possible because $g(s)\to\infty$; monotonicity of $g$ is not needed. Then $\sum_{j\ge1}p_j\le1/4$; put
+$p_0=1-\sum_{j\ge1}p_j\ge3/4$ and
+$c=p_0^{-1}\sum_{j\ge1}d_j$, so $0<c\le4/3$. Let $\mu$ give mass $p_j$ to $\alpha_j$ for $j\ge1$ and mass $p_0$ to
+$-c$.
+Since $p_j\alpha_j=d_j$, the law $\mu$ is integrable with mean $\sum_jd_j-p_0c=0$. Since $p_j\alpha_j^2=v_j$ and
+$g\ge1$,
+\[
+\int\frac{x^2}{g(|x|)}\,\mu(dx)\le p_0c^2+\sum_{j\ge1}\frac{v_j}{g(\alpha_j)}\le\frac43+\sum_{j\ge1}2^{-j}<\infty,
+\]
+using $p_0c^2=(\sum_jd_j)^2/p_0\le4/3$. (The second moment $\sum_jv_j+p_0c^2$ is infinite.)
+
+\emph{The thresholds.} Fix $j\ge2$ and put $\varepsilon=1/j\le1/2$, $n=\lfloor1/(jp_j)\rfloor$, which is at least
+$1/(2jp_j)\ge1$, and $d=\sum_{i\ge j}d_i\ge d_j$. Let $\tilde X_i$ equal $X_i$, except that $\tilde X_i=0$ when $X_i$
+is one of the atoms $\alpha_l$ with $l\ge j$. The probability that $\tilde X_i\ne X_i$ for some $i\le n$ is at most
+$n\sum_{l\ge j}p_l\le2np_j\le2/j$, because $p_l\le2^{j-l}p_j$. Each $\tilde X_i$ has mean $-d$ and second moment
+\[
+M=p_0c^2+\sum_{l<j}v_l\le2+\sum_{l<j}v_l=v_j/j^6 .
+\]
+Put $\tilde S=\sum_{i\le n}\tilde X_i$, $\tilde S'=\sum_{i\le n}\eta_i\tilde X_i$ and $t=-n(1-\varepsilon)d$. Then
+$\mathbb E\tilde S=-nd$ and $\mathbb E\tilde S'=-n(1-2\varepsilon)d$, so $t$ lies at distance $n\varepsilon d$ from
+both means. Both variances are at most $nM$. By Chebyshev's inequality,
+\[
+\Pp\bigl(\tilde S\ge t\ \text{or}\ \tilde S'\le t\bigr)\le\frac{2nM}{(n\varepsilon d)^2}
+\le\frac{2M\cdot2jp_j\cdot j^2}{d_j^2}=\frac{4j^3M}{v_j}\le\frac4{j^3},
+\]
+since $d_j^2/p_j=v_j$. On the event that $\tilde X_i=X_i$ for all $i\le n$ and $\tilde S<t<\tilde S'$, the weighted
+majority with weights $\mathbf 1$ and threshold $t$ crosses strictly, so $\varphi\circ f$ changes for every
+$\varphi$ with $\varphi(-1)\ne\varphi(1)$. Hence
+\[
+\sup_{n'\ge1,\ t'\in\mathbb R}p_{1/j}\bigl((X_1,\dots,X_{n'});\mathbf 1,t'\bigr)\ge1-\frac2j-\frac4{j^3}.
+\]
+Letting $j\to\infty$ proves part~(a), since $p_\varepsilon\le1$.
+\end{proof}
+
+\begin{remark}
+In part~(a) the law is fixed, while the dimension and the threshold depend on $\varepsilon$. This matches the
+supremum over $w$ and $t$ in~\cite[(1.3)]{Peres}, except that we take the supremum over $n$ with equal weights,
+where Peres takes $\limsup_{n\to\infty}$ over nonzero weights. Every law constructed in this way has infinite
+variance. By Theorem~\ref{thm:main}(b), such
+an example is impossible for a centred law of finite variance. It is also impossible for a symmetric law, whatever its
+moments. Given $|X_1|,\dots,|X_n|$, the signs of the
+nonzero $X_i$ are independent and uniform. Write
+$\sum_iw_iX_i=\sum_{i\in I}(w_i|X_i|)\operatorname{sgn}(X_i)$ with $I=\{i:w_iX_i\ne0\}$; the noise flips the
+signs $\operatorname{sgn}(X_i)$, and coordinates outside $I$ contribute nothing before or after the noise.
+Conditioning on $|X_1|,\dots,|X_n|$ and applying~\cite[Theorem~1.1]{Peres} to the
+uniform signs $(\operatorname{sgn}(X_i))_{i\in I}$, with the nonzero weights $w_i|X_i|$, gives
+$p_\varepsilon\le2\sqrt\varepsilon$ for every $w$ and $t$. If $I$ is empty, $p_\varepsilon=0$. This is the reduction
+described
+in~\cite[Remark~3]{Peres}.
+\end{remark}
+
+\section*{Code and data availability}
+The paper uses no data. The script \texttt{check\_finite\_variance.py} in the repository
+\url{https://github.com/yspennstate/weighted-majority-centred-inputs} computes the ratio
+$p_\varepsilon/(\sqrt\varepsilon\,\sigma/\mathbb E|X|)$, maximised over thresholds, for two centred
+non-symmetric laws, over $0.002\le\varepsilon\le0.2$ and a range of dimensions and weights. For $X=q-B$ with
+$q=1/10$ the script uses equal weights and a finite list of dimensions $n$, and takes the supremum over all
+thresholds. The computation is exact up to binomial tail truncation and floating-point rounding, which change the
+total probability mass by less than $2\cdot10^{-11}$, and the largest value found is $0.642$. For $X=E-1$ with $E$
+exponential of mean one, the script uses a Monte Carlo computation with $10^5$ samples per case and maximises over
+a fixed grid of $202$ thresholds. The largest estimated ratio is $0.487$, with standard error about $0.0024$; this is
+an estimate, not an upper bound. The values stay bounded as $\varepsilon$ decreases, as Theorem~\ref{thm:main}(b)
+requires. No proof uses
+these computations. The script needs Python~3 and NumPy and runs in one thread.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. In November 2026 a Codex
+agent (OpenAI), working on a list of open problems, proposed Theorems~\ref{thm:main} and~\ref{thm:twopoint} and
+their proofs. One AI agent (Claude Opus~5.5, Anthropic) checked the argument independently. In December 2026 Claude
+Opus~5.5 agents (Anthropic), working in Claude Code, wrote the paper. The paper was then checked by further AI agents
+acting
+as referees, including the parts of the argument that differ from the version checked first, and revised in
+response. The question is Remark~3 of
+Peres~\cite{Peres}.
+The noise operator, the weighted majority functions, the bound for uniform and symmetric inputs and the
+formula~\cite[(1.5)]{Peres} are his; the question answered by his Theorem~1.1 is due to Benjamini, Kalai and
+Schramm~\cite{BKS}, as cited in~\cite{Peres}. The Kolmogorov--Rogozin inequality is due to Rogozin~\cite{Rogozin},
+with a sharper form due to
+Kesten~\cite{Kesten}. The example showing that no bound $C\sqrt\varepsilon$ holds uniformly over centred laws is
+in the author's earlier paper~\cite[Proposition~5.1]{WM}. The construction of Theorem~\ref{thm:twopoint} extends it to
+a fixed law, and Section~\ref{sec:twopoint} uses the same event. The sharp constant for uniform signs quoted in
+Section~1 is also from~\cite{WM}. The author chose the line of problems and directed the work, and is responsible for
+every
+mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.22\linewidth}p{0.7\linewidth}}
+\toprule
+$X=(X_1,\dots,X_n)$ & independent real inputs\\
+$\varepsilon$, $\eta_i$ & flip probability, $0<\varepsilon\le1/2$; independent signs with
+$\Pp(\eta_i=-1)=\varepsilon$\\
+$N_\varepsilon$ & noise operator $N_\varepsilon(X)=(\eta_1X_1,\dots,\eta_nX_n)$\\
+$w$, $t$, $f$ & weights, threshold, weighted majority $f(x)=\operatorname{sgn}(\sum_iw_ix_i-t)$\\
+$\varphi$ & a map on $\{-1,0,1\}$ with $\varphi(-1)\ne\varphi(1)$ (tie conventions)\\
+$p_\varepsilon(X;w,t)$ & $\Pp(f(X)\ne f(N_\varepsilon(X)))$\\
+$\mathbf 1$ & the weight vector $(1,\dots,1)$\\
+$\tau$ & a nonzero scaling factor (Sections~1 and~\ref{sec:prelim})\\
+$\sigma_i$, $A$ & standard deviation of $X_i$; indices with $w_i\sigma_i\ne0$\\
+$Q(V;\lambda)$ & concentration function, $\sup_x\Pp(x\le V\le x+\lambda)$\\
+$Q^\circ$ & concentration function with half-open or open intervals\\
+$C_{\mathrm{KR}}$ & constant of the Kolmogorov--Rogozin inequality (Lemma~\ref{lem:KR})\\
+$c_1$, $C_1$, $C$ & constants of Lemma~\ref{lem:spread}, Theorem~\ref{thm:upper} and~\eqref{eq:C}\\
+$c_0$ & $e^{-1/2}(1-e^{-1/2})/\sqrt{2\pi}$ (Theorem~\ref{thm:twopoint})\\
+$L(q)$ & lower bound in Theorem~\ref{thm:twopoint}\\
+$c_*$, $\lambda_*$, $\psi$ & limit constant of $\sqrt q\,L(q)$, maximiser and the function maximised
+(Remark~\ref{rem:cstar})\\
+$\Phi$ & relative entropy function in the local limit estimate (Section~\ref{sec:twopoint})\\
+$U$, $U'$, $Y$, $b$, $h$, $\rho$ & standardised input, independent copy, $U-U'$, and quantities in
+Lemma~\ref{lem:spread}\\
+$U_i$, $a_i$, $h_i$, $\beta$ & standardised inputs, scaled weights and spreading parameters
+(Theorem~\ref{thm:upper})\\
+$S$, $S'$ & weighted sums before and after noise\\
+$F$, $J$, $R$, $D$ & flipped indices, the smallest of them, unflipped and flipped parts of $S$\\
+$a$, $V$, $W$, $\Delta$, $\Delta_0$, $G$ & quantities in the proof of Theorem~\ref{thm:upper}\\
+$q$, $B_i$, $N$, $k$, $\lambda$, $H$ & two-point law and quantities in the proof of Theorem~\ref{thm:twopoint}\\
+$K$, $\gamma$, $K_\gamma$ & standardised fourth moment; moment order and bound in Corollary~\ref{cor:moments}
+($K_2=K$)\\
+$g$, $\mu$ & weakening function and the law of Theorem~\ref{thm:main}(a)\\
+$I$ & coordinates with $w_iX_i\ne0$ (remark in Section~\ref{sec:counter})\\
+$v_j$, $\alpha_j$, $d_j$, $p_j$, $p_0$, $c$ & parameters of the law $\mu$; its atoms are $\alpha_j$ and $-c$\\
+$\tilde X_i$, $\tilde S$, $\tilde S'$, $M$, $d$ & truncated inputs and sums, truncated second moment and drift\\
+\bottomrule
+\end{longtable}
+
+
+\begin{thebibliography}{99}
+\bibitem{BKS} I.~Benjamini, G.~Kalai and O.~Schramm, \emph{Noise sensitivity of Boolean functions and applications to
+percolation}, Inst. Hautes \'Etudes Sci. Publ. Math. \textbf{90} (1999), 5--43,
+\url{https://doi.org/10.1007/BF02698830}.
+\bibitem{KK} N.~Keller and O.~Klein, \emph{Biased halfspaces, noise sensitivity, and local Chernoff inequalities},
+Discrete Anal. (2019), \arxiv{1710.07429}.
+\bibitem{Kesten} H.~Kesten, \emph{A sharper form of the Doeblin--L\'evy--Kolmogorov--Rogozin inequality for
+concentration functions}, Math. Scand. \textbf{25} (1969), 133--144, \url{https://doi.org/10.7146/math.scand.a-10950}.
+\bibitem{MN} E.~Mossel and J.~Neeman, \emph{Noise stability and correlation with half spaces}, Electron. J. Probab.
+\textbf{23} (2018), 1--17, \url{https://doi.org/10.1214/18-EJP145}.
+\bibitem{Peres} Y.~Peres, \emph{Noise stability of weighted majority}, \arxiv{math/0412377}, 2004. Published in
+\emph{In and Out of Equilibrium 3: Celebrating Vladas Sidoravicius}, Progr. Probab. \textbf{77}, Birkh\"auser, Cham,
+2021, 677--682, \url{https://doi.org/10.1007/978-3-030-60754-8_27}. Remark and page numbers
+refer to the arXiv version.
+\bibitem{Rogozin} B.~A.~Rogozin, \emph{On the increase of dispersion of sums of independent random variables},
+Theory Probab. Appl. \textbf{6} (1961), 97--99, \url{https://doi.org/10.1137/1106010}.
+\bibitem{WM} Y.~Shmalo, \emph{The sharp small-noise constant for linear threshold functions}, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.24414132}; source at
+\url{https://github.com/yspennstate/weighted-majority-noise-constant/tree/fdf18b6f969579ae3f176fc2cd14dfda098d991e}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
