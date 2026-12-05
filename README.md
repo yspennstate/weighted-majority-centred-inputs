@@ -2,7 +2,7 @@
 
 Yitzchak Shmalo, December 2026.
 
-DOI: pending
+DOI: [10.5281/zenodo.24857794](https://doi.org/10.5281/zenodo.24857794)
 
 Peres proved that a weighted majority of independent uniform signs changes with probability at most 2√ε when each
 sign is flipped with probability ε, and remarked that a more interesting extension would replace symmetry of the
