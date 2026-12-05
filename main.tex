@@ -108,7 +108,8 @@ the law. Taking $g(s)=\log(e+s)$ in part~(a) gives a centred law with $\mathbb E
 In part~(b), $\mathbb E|X_i|\le\sigma_i$, so the factor is at least $1$. Under Peres's own normalisation it is not
 a new bound: for uniform signs it equals~$1$, and part~(b) then gives $C\sqrt\varepsilon$ with an unspecified $C$,
 whereas~\cite{Peres} gives $C=2$, and~\cite[Theorem~1.1]{WM} gives the bound
-$(2/\pi)\sqrt\varepsilon+O(\varepsilon^{3/5})$, sharp by simple majority, for the Boolean conventions. If
+$(2/\pi)\sqrt\varepsilon+O(\varepsilon^{3/5})$ for the Boolean conventions, whose constant $2/\pi$ is attained by
+simple majority~\cite[(1.5)]{Peres}. If
 $X_1,\dots,X_n$ are identically
 distributed with a fixed law that is centred, of
 finite variance and not concentrated at $0$, then part~(b) is a bound of Peres's form with a constant depending only
@@ -179,8 +180,8 @@ Peres takes
 $\limsup_{n\to\infty}$ over nonzero weights. Here zero weights are allowed, and appending them does not change
 $p_\varepsilon$, so $\sup_{w\in\mathbb R^n,t}p_\varepsilon$ is nondecreasing in $n$ and $\limsup_{n\to\infty}$ and
 $\sup_n$ coincide. For uniform signs and the Boolean conventions this value is $2/\pi$, by~\cite[Theorem~1.1]{WM}
-and simple majority. With Peres's three-valued sign, nonzero weights and $\limsup_{n\to\infty}$ as
-in~\cite[(1.3)]{Peres}, the value $2/\pi$ is~\cite[Corollary~1.3]{WM}.
+and simple majority. For uniform signs with Peres's three-valued sign, nonzero weights and
+$\limsup_{n\to\infty}$ as in~\cite[(1.3)]{Peres}, the value $2/\pi$ is~\cite[Corollary~1.3]{WM}.
 The third concerns centred laws of infinite variance. Theorem~\ref{thm:main}(a) excludes every condition of the form
 $\mathbb E[X^2/g(|X|)]<\infty$, but it leaves open whether other conditions on such a law, for example on the shape of
 its tails, still give a rate.
@@ -188,9 +189,10 @@ its tails, still give a rate.
 \subsection*{Related work}
 The question of~\cite{BKS} and its answer in~\cite{Peres} concern uniform $\pm1$ inputs, and the symmetric extension
 is Remark~3 of~\cite{Peres}. For uniform signs the author proved in~\cite[Theorems~1.1 and~1.2]{WM} that every linear
-threshold function changes with probability at most $(2/\pi)\sqrt\varepsilon+C\varepsilon^{3/5}$, which answers
-Remark~4 of~\cite{Peres}, and characterised the sequences that attain the constant $2/\pi$. Section~5 of~\cite{WM}
-gives an answer to Remark~3, recalled after Theorem~\ref{thm:twopoint}. The present paper strengthens that
+threshold function changes with probability at most $(2/\pi)\sqrt\varepsilon+C\varepsilon^{3/5}$ for
+$0<\varepsilon\le1/4$, which with~\cite[Corollary~1.3]{WM} answers Remark~4 of~\cite{Peres}, and characterised the
+sequences that attain the constant $2/\pi$. Section~5 of~\cite{WM}
+gives an answer to Remark~3, recalled after Theorem~\ref{thm:twopoint}. This paper strengthens that
 answer to a single law, necessarily of infinite variance (Theorem~\ref{thm:main}(a)); the laws in~\cite{WM} are
 bounded, so neither result implies the other. It complements that answer with the bound for finite variance
 (Theorem~\ref{thm:main}(b)). Mossel and Neeman~\cite{MN} study the converse direction for Boolean functions of
@@ -209,12 +211,12 @@ $q\to0$. For uniform signs (the case $q=1/2$ after scaling) and the Boolean conv
 holds. By~\cite[Theorem~1.2]{WM} a sequence of Boolean halfspaces, with weights normalised so that
 $\sum_iw_i^2=1$, attains the extremal constant $2/\pi$ exactly when the threshold tends to $0$ and the weights of size
 at least $c'\sqrt\varepsilon$ carry a vanishing share of the squared norm, for every $c'>0$. For equal weights this
-means $n\varepsilon\to\infty$. That theorem does not cover Peres's three-valued sign when $n$ may be of order
-$1/\varepsilon$, as in the supremum over $n$ used here, which also equals $\limsup_{n\to\infty}$ once zero weights
-are allowed.
-There, for equal weights, $t=0$ and even $n$, the tie $\sum_iX_i=0$ has probability of order $n^{-1/2}$ and is
-broken whenever exactly one input is flipped, so~\cite[Theorem~1.2]{WM} does not apply; whether the value in the
-second open question above is still $2/\pi$ in that setting is not treated here. We keep
+means $n\varepsilon\to\infty$. That theorem concerns the Boolean conventions. For Peres's three-valued sign,
+\cite[Corollary~1.3]{WM} gives the constant $2/\pi$ only for nonzero weights, either with $\limsup_{n\to\infty}$ or when
+$n\varepsilon\to\infty$. It does not cover the supremum over $n$ used here, which with zero weights allowed includes
+$n\varepsilon$ bounded. There, for equal weights, $t=0$ and even $n$, the tie $\sum_iX_i=0$ has probability of order
+$n^{-1/2}$ and is broken whenever exactly one input is flipped; whether the value in the second open question above
+is still $2/\pi$ for the three-valued sign is not treated here. We keep
 Peres's noise operator because Remark~3 asks about
 extending his Theorem~1.1. For uniform signs, flipping each sign with probability $\varepsilon$ is the same as
 replacing it, with probability $2\varepsilon$, by an independent copy. For other laws these two noise models
