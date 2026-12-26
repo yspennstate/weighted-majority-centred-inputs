@@ -14,7 +14,7 @@ absolute, and for two-point laws this factor is sharp up to a constant.
 
 ## Files
 
-- `main.tex`, `main.pdf`: the paper (amsart; `pdflatex main.tex`, run three times).
+- `main.tex`, [`main.pdf`](main.pdf): the paper (amsart; `pdflatex main.tex`, run three times).
 - `code/check_finite_variance.py`: a numerical check of the finite-variance bound; `code/check_finite_variance.out`
   is its output. `code/README.md` describes it.
 
